@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#ff5d7a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="description" content="四人寝室卫生考勤。" />
+  <meta name="apple-mobile-web-app-title" content="寝室小本本" />
+  <meta property="og:title" content="寝室小本本" />
+  <meta property="og:description" content="四人寝室卫生考勤。" />
+  <title>寝室小本本</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="icon" href="icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="top-copy">
+      <p class="brand">寝室小本本</p>
+      <h1 id="top-title">今天</h1>
+    </div>
+    <button type="button" class="me-chip" id="me-chip" aria-haspopup="dialog">
+      <span id="me-chip-label">我是谁呀</span>
+    </button>
+  </header>
+
+  <main id="main">
+    <section class="view" id="view-today" data-view="today"></section>
+
+    <section class="view hidden" id="view-week" data-view="week" hidden></section>
+
+    <section class="view hidden" id="view-rules" data-view="rules" hidden>
+      <p style="margin:0 0 12px"><button type="button" class="btn ghost" data-act="goto-setup">返回设置</button></p>
+      <article class="rule-lead">
+        <h2>寝室卫生规则</h2>
+        <p>四个人每周分两组：两人扫拖，两人每天轮值。周一自动往下顺一位。</p>
+      </article>
+
+      <article class="rule-card">
+        <h3>四个人怎么分工</h3>
+        <div class="split">
+          <div class="split-col leaf">
+            <p class="split-kicker">扫拖组 · 两人</p>
+            <ul>
+              <li>一人负责<strong>周二全屋扫拖</strong></li>
+              <li>一人负责<strong>周五全屋扫拖</strong></li>
+              <li>各做各的，不用凑时间，也不用等人</li>
+              <li>这一周<strong>不用管每天值日和垃圾</strong></li>
+            </ul>
+          </div>
+          <div class="split-col clay">
+            <p class="split-kicker">值日组 · 两人</p>
+            <ul>
+              <li>一天一换，两人交替</li>
+              <li><strong>周日不用轮班</strong></li>
+              <li>值日的人负责当天厕所、水槽、地漏和垃圾检查</li>
+              <li>下周整体往下顺一位，大家轮着来</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="rule-card">
+        <h3>每天值日晚上睡前做两件事</h3>
+        <ol class="steps">
+          <li>
+            <div>
+              <p class="step-title">三件套（大约 2 分钟）</p>
+              <ul>
+                <li>厕所刷一下，别有明显异味和黄渍</li>
+                <li>地漏清理干净，不能有头发</li>
+                <li>水槽捞干净，不能有头发和杂物</li>
+              </ul>
+              <p class="note">自己的眼睫毛、假睫毛别往水槽里扔。自己吃的食物残渣也尽量别留在水槽里，顺手倒垃圾桶或自己带走。厕所、水槽、地漏都要弄到位，不是只冲一下。</p>
+              <p class="say">然后在群里说：<code>三件套完成✅</code></p>
+              <div class="actions">
+                <button type="button" class="btn" data-act="copy" data-text="三件套完成✅">复制这句</button>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div>
+              <p class="step-title">看厕所垃圾和外面公共垃圾桶</p>
+              <p>倒没倒都在群里说一声。不说就当没做。第二天谁看到前一天没发，就群里 @ 一下让补一下。不替做，也不批评。</p>
+              <ul class="say-list">
+                <li><button type="button" class="btn ghost" data-act="copy" data-text="完成，厕所垃圾已倒，公共垃圾未过半">完成，厕所垃圾已倒，公共垃圾未过半</button></li>
+                <li><button type="button" class="btn ghost" data-act="copy" data-text="完成，厕所垃圾未过半，公共垃圾已倒">完成，厕所垃圾未过半，公共垃圾已倒</button></li>
+                <li><button type="button" class="btn ghost" data-act="copy" data-text="完成，厕所垃圾已倒，公共垃圾已倒">完成，厕所垃圾已倒，公共垃圾已倒</button></li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </article>
+
+      <article class="rule-card">
+        <h3>垃圾怎么规定</h3>
+        <ul class="plain">
+          <li>公共桶过半或者有味道就倒，别堆到外面。</li>
+          <li>外卖盒、快递箱、大袋个人垃圾，谁产生的谁当天直接带下楼，别堆桶边上。</li>
+          <li>桶边出现大袋垃圾，群里问一下是谁的，值日的人不替丢。</li>
+        </ul>
+      </article>
+
+      <article class="rule-card">
+        <h3>扫拖怎么规定</h3>
+        <ul class="plain">
+          <li>周二、周五是建议时间，最晚周日 22 点前做完。</li>
+          <li>群里发张地面照片，说「完成」。</li>
+          <li>扫拖必须做，不能空着也不能一直拖。</li>
+          <li>没做的话当晚补一下。当晚补不了，下周扫拖先继续你负责，再多值一次垃圾日。</li>
+          <li>连续两周没完成，群里一起商量怎么弄。</li>
+        </ul>
+      </article>
+
+      <article class="rule-card">
+        <h3>寝室公约</h3>
+        <ol class="pact">
+          <li>谁的任务谁负责。大家互相提醒，但不替做、不兜底。</li>
+          <li>有事提前群里换班，别直接放着。</li>
+          <li>大件垃圾、外卖盒、快递箱自己带下楼，不放桶边。</li>
+          <li>眼睫毛、假睫毛、食物残渣别留水槽里。</li>
+          <li>卫生标准：地面没明显碎屑黏渍，厕所没异味黄垢，水槽地漏不堵、没头发，垃圾不过半。</li>
+          <li>先试一周，看看效果。</li>
+        </ol>
+      </article>
+    </section>
+
+    <section class="view hidden" id="view-setup" data-view="setup" hidden></section>
+  </main>
+
+  <nav class="tabbar" aria-label="主导航">
+    <button type="button" class="tab on" data-tab="today">
+      <span class="ico" aria-hidden="true">🫧</span>
+      今天
+    </button>
+    <button type="button" class="tab" data-tab="week">
+      <span class="ico" aria-hidden="true">📒</span>
+      考勤
+    </button>
+    <button type="button" class="tab" data-tab="setup">
+      <span class="ico" aria-hidden="true">✨</span>
+      我的
+    </button>
+  </nav>
+
+  <div id="toast" class="toast" hidden role="status"></div>
+  <p id="cheer" class="cheer" hidden></p>
+
+  <dialog id="dialog" class="sheet">
+    <div class="sheet-inner" id="dialog-body"></div>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
